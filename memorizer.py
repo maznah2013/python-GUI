@@ -1,4 +1,5 @@
 from tkinter import *
+from tkinter.filedialog import*
 
 root=Tk()
 root.config(bg="white")
@@ -14,7 +15,22 @@ def delete_item():
     if index:
         listbox.delete(index)
 
-open_btn=Button(root,text="OPEN",bg="#83AF9B",fg="#FE4365",font=("Arial",18,"bold"))
+def save_file():
+    file=asksaveasfile(defaultextension=".txt")
+    if file is not None:
+        for item in listbox.get(0,END):
+            print(item.strip(),file=file)
+        listbox.delete(0,END)
+
+def open_file():
+    file=askopenfile(title="open file")
+    if file is not None:
+        listbox.delete(0,END)
+        items=file.readlines()
+        for item in items:
+            listbox.insert(END,item.strip())
+
+open_btn=Button(root,text="OPEN",bg="#83AF9B",fg="#FE4365",font=("Arial",18,"bold"),command=open_file)
 open_btn.pack(side=LEFT,padx=5,pady=5)
 
 delete_btn=Button(root,text="DELETE",bg="#83AF9B",fg="#FE4365",font=("Arial",18,"bold"),command=delete_item)
@@ -26,7 +42,7 @@ add_btn.pack(padx=5,pady=5)
 item_box=Entry(root,justify="center")
 item_box.pack(padx=5,pady=5)
 
-save_btn=Button(root,text="SAVE",bg="#C8C8A9",fg="#FC9D9A",font=("Arial",18,"bold"))
+save_btn=Button(root,text="SAVE",bg="#C8C8A9",fg="#FC9D9A",font=("Arial",18,"bold"),command=save_file)
 save_btn.pack(padx=5,pady=5)
 
 
