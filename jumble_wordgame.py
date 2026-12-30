@@ -33,8 +33,16 @@ def check_ans():
     q_count=int(q_count)+1
     guess_ans=ans_box.get()
     if guess_ans==answers[num]:
+        messagebox.showinfo("Congratulations!","Good job!")
         score=int(score)+1
-
+    else:
+        messagebox.showerror("Sorry","You are incorrect..")
+    s=f"Score:{score}/{q_count}"
+    score_lbl.forget()
+    score_lbl=Label(root,text=s,bg="#031634",fg="#E8DDCB",font=("Verdana",20))
+    score_lbl.pack(side=LEFT)
+    reset()
+    
 heading_lbl=Label(root,text="WORD JUMBLE GAME",bg="#031634",fg="#E8DDCB",font=("Verdana",30,"bold"))
 heading_lbl.pack(pady=5)
 
@@ -45,10 +53,11 @@ ans=StringVar()
 ans_box=Entry(root,justify="center",font=("Arial",20),textvariable=ans)
 ans_box.pack(ipadx=5,ipady=5)
 
-check_btn=Button(root,text="CHECK",bg="#CDB380",fg="#033649",font=("Arial",20),width=10)
+check_btn=Button(root,text="CHECK",bg="#CDB380",fg="#033649",font=("Arial",20),width=10,command=check_ans)
 check_btn.pack(pady=30)
 
-reset_btn=Button(root,text="RESET",bg="#CDB380",fg="#033649",font=("Arial",20),width=10)
+reset_btn=Button(root,text="RESET",bg="#CDB380",fg="#033649",font=("Arial",20),width=10,command=reset)
 reset_btn.pack()
 
+default()
 root.mainloop()
